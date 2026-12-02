@@ -1,11 +1,8 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-$csrfToken = $_SESSION['csrf_token'];
+require_once __DIR__ . '/includes/csrf.php';
+$csrfToken = sheild_get_or_issue_csrf_token();
 
 require_once __DIR__ . '/data/content.php';
 require_once __DIR__ . '/includes/icons.php';
@@ -27,7 +24,7 @@ require_once __DIR__ . '/includes/icons.php';
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <?php require __DIR__ . '/includes/header.php'; ?>
@@ -46,6 +43,6 @@ require_once __DIR__ . '/includes/icons.php';
   <?php require __DIR__ . '/includes/footer.php'; ?>
   <?php require __DIR__ . '/includes/sections/modals.php'; ?>
 
-  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
 </body>
 </html>

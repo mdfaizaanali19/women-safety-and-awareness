@@ -39,7 +39,7 @@ declare(strict_types=1);
       <div class="defence-media reveal-item">
         <div class="editorial-frame editorial-frame-dark">
           <img
-            src="assets/images/self-defence.jpg"
+            src="/assets/images/self-defence.jpg"
             alt="Illustration of a calm, confident woman standing in an alert posture surrounded by protective purple and rose-pink concentric ripples"
             class="editorial-img"
             width="1024"

@@ -8,7 +8,7 @@ declare(strict_types=1);
   <!-- Background visual layers -->
   <div class="hero-media" aria-hidden="true">
     <img
-      src="assets/images/hero-twilight.jpg"
+      src="/assets/images/hero-twilight.jpg"
       alt=""
       class="hero-bg-image"
       width="1408"

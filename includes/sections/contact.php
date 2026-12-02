@@ -41,7 +41,7 @@ declare(strict_types=1);
         <form
           id="sheild-contact-form"
           class="contact-form"
-          action="api/contact.php"
+          action="/api/contact.php"
           method="POST"
           aria-labelledby="contact-heading"
           novalidate

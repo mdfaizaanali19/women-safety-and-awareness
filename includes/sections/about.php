@@ -10,7 +10,7 @@ declare(strict_types=1);
       <div class="about-media reveal-item">
         <div class="editorial-frame">
           <img
-            src="assets/images/about-empowerment.jpg"
+            src="/assets/images/about-empowerment.jpg"
             alt="Three women standing together in mutual mentorship, conversation, and solidarity"
             class="editorial-img"
             width="1024"

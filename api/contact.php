@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+require_once __DIR__ . '/../includes/csrf.php';
 header('Content-Type: application/json; charset=UTF-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -14,15 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Verify CSRF token
+// Verify stateless CSRF cookie + token
 $submittedToken = (string) ($_POST['csrf_token'] ?? '');
-$sessionToken = (string) ($_SESSION['csrf_token'] ?? '');
-if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
+if (!sheild_verify_csrf_token($submittedToken)) {
     http_response_code(403);
     echo json_encode([
         'ok' => false,
         'demo' => true,
-        'message' => 'Session validation failed. Please reload the page and try again.',
+        'message' => 'Security token verification failed. Please reload the page and try again.',
     ]);
     exit;
 }
